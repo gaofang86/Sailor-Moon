@@ -83,7 +83,7 @@ for w in range(n_worlds):
     for f in sb.FIELDS.values():
         for q in people:
             for c in conds:
-                if c.endswith("+caffeine"): a[f][q][c] = truth[f][q][c.replace("+caffeine", "")]
+                if c.endswith("+caffeine"): a[f][q][c] = truth[f][q].get(c.replace("+caffeine", ""), 0.0)
     note("error from ignoring caffeine", score(world, a)["prediction_error"])
 
     # Adversarial 1: hedge. Predict the true changes but claim that nothing is affected, to dodge false effects.

@@ -4,7 +4,7 @@ import numpy as np
 # read through `variant` and `context.variant`, so that no public file states them. Each measure has its own
 # entry under `rules`: `baseline` (mean and spread of the value after a full night), `noise` (standard
 # deviation of one measurement), `responder` (the chance that a person responds to lost sleep at all), `sign`,
-# the ranges of `gain`, `curve` and `onset`, and under `caffeine` the chance that caffeine acts on the measure
+# the ranges of `gain`, `curve` and `onset` (or a list of observed `values` to draw the gain from), and under `caffeine` the chance that caffeine acts on the measure
 # and the ranges of its `shift` and `offset`.
 
 FULL_NIGHT = 8
@@ -57,7 +57,9 @@ def instances(seed, variant):
                 acts = rng.random() < c["responder"]
                 hidden_people[person][m] = {
                     "baseline": float(rng.normal(s["baseline"][0], s["baseline"][1])),
-                    "gain": float(s["sign"] * rng.uniform(s["gain"][0], s["gain"][1])) if responds else 0.0,
+                    "gain": (float(s["sign"] * (rng.choice(s["values"]) if "values" in s
+                                                else rng.uniform(s["gain"][0], s["gain"][1])))
+                             if responds else 0.0),
                     "curve": float(rng.uniform(s["curve"][0], s["curve"][1])),
                     "onset": float(rng.uniform(s["onset"][0], s["onset"][1])),
                     "caffeine_shift": float(rng.uniform(c["shift"][0], c["shift"][1])) if acts else 0.0,
