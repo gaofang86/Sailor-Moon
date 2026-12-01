@@ -12,7 +12,8 @@ def read_condition(condition):
     return float(hours), rest == "+caffeine"
 
 
-@strategy(role="reference", knows="nothing beyond the task description")
+@strategy(role="reference", knows="nothing about these people; it assumes only that a change grows smoothly from "
+                                   "zero as sleep gets shorter, and tries a few curve shapes")
 def play(box, rng):
     start = box.describe()
     public = start["public"]
