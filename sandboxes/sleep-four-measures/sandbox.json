@@ -214,6 +214,12 @@
   ],
   "check_notes": [
     {
+      "test": "E10",
+      "variant": null,
+      "note": "No. The task text tells the agent plainly that the people are invented, and it names the four measures and caffeine by their real names. It states none of the hidden rules, and does not say which measure changes or does not change, or which measure caffeine acts on. The answer is each person's own numbers, which no word could give away.",
+      "measured": {"framing": "No physical meaning", "giveaway_words": 0}
+    },
+    {
       "test": "C5",
       "variant": null,
       "by": "assistant",
@@ -226,6 +232,13 @@
           "reference_permuted": 0.979336
         }
       }
+    },
+    {
+      "test": "D3",
+      "variant": null,
+      "by": "assistant",
+      "note": "Intended, for the same reason as C5. The reference strategy's answer for one world carries over the structure that every world shares: which measures respond to lost sleep at all, and what caffeine does in kind. The sizes for each person do not carry over, and they are most of what the prediction error measures.",
+      "measured": {"strategy": "repeat_and_fit", "score_on_other_world": 0.730343, "floor": 0.802621, "p95": {"random_within_bounds": 6.76594, "reference_permuted": 0.981023}}
     }
   ]
 }
