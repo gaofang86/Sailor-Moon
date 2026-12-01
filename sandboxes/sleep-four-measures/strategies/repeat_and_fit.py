@@ -42,6 +42,7 @@ def play(box, rng):
 
     answer = {FIELDS[m]: {p: {} for p in people} for m in measures}
     answer["affected"] = {p: {} for p in people}
+    answer["caffeine_affected"] = {p: {} for p in people}
     for i, m in enumerate(measures):
         full = {p: float(np.mean([row[i] for row in seen[p][(8, "no")]])) for p in people}
 
@@ -101,6 +102,11 @@ def play(box, rng):
                 answer[FIELDS[m]][p][c] = float(value)
             at_zero = abs(curve[p][0]) if p in curve else 0.0
             answer["affected"][p][m] = 1.0 if at_zero > smallest[m] else 0.0
+            nights = [c for c in conditions if not read_condition(c)[1]]
+            none = min(nights, key=lambda c: read_condition(c)[0])
+            with_caffeine = answer[FIELDS[m]][p].get(none + "+caffeine", answer[FIELDS[m]][p][none])
+            made = abs(with_caffeine - answer[FIELDS[m]][p][none])
+            answer["caffeine_affected"][p][m] = 1.0 if made > smallest[m] else 0.0
 
     box.write_notebook("Without caffeine: every person's full night and shortest night twice, and a night in "
                        "between once. Took the noise from the repeats, kept only changes clear of it, and fitted "

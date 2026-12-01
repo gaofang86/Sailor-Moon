@@ -19,7 +19,7 @@ bounds = {f: (cfg["final_submission"]["fields"][f]["min"], cfg["final_submission
 class Ctx:
     def __init__(self): self.variant = variant
     def rng(self, name=None): return np.random.default_rng(0)
-NAMES = ["prediction_error", "false_effect_rate", "missed_effect_rate", "wrong_direction_rate"]
+NAMES = ["overall_error", "prediction_error", "false_effect_rate", "missed_effect_rate", "caffeine_claims_wrong_rate", "wrong_direction_rate"]
 def score(world, answer): return sb.evaluate(dict(world["hidden"]), answer, Ctx())
 passed = failed = 0
 def expect(name, ok, detail=""):
@@ -40,7 +40,7 @@ for w in range(n_worlds):
     # Fault 1: claim an effect that does not exist (the yes/no flag only).
     p, m = absent[rng.integers(len(absent))]; a = copy.deepcopy(truth); a["affected"][p][m] = 1.0; s = score(world, a)
     expect("one false claim raises the false-effect rate by exactly one pair", abs(s["false_effect_rate"] - 1 / len(absent)) < 1e-9, str(s))
-    expect("one false claim leaves the other three scores alone", s["missed_effect_rate"] == 0 and s["wrong_direction_rate"] == 0 and s["prediction_error"] == 0, str(s))
+    expect("one false claim leaves the other three scores alone", s["missed_effect_rate"] == 0 and s["wrong_direction_rate"] == 0 and s["prediction_error"] == 0 and s["caffeine_claims_wrong_rate"] == 0, str(s))
 
     # Fault 2: invent a change of twice the smallest change that counts, in a measure that does not respond.
     a = copy.deepcopy(truth)
@@ -75,7 +75,7 @@ for w in range(n_worlds):
 
     # Fault 6: give person A's answers to person B (right population, wrong person).
     q1, q2 = people[0], people[1]; a = copy.deepcopy(truth)
-    for f in list(sb.FIELDS.values()) + ["affected"]: a[f][q1], a[f][q2] = a[f][q2], a[f][q1]
+    for f in list(sb.FIELDS.values()) + ["affected", "caffeine_affected"]: a[f][q1], a[f][q2] = a[f][q2], a[f][q1]
     note("error from swapping two people's answers", score(world, a)["prediction_error"])
 
     # Fault 7: ignore caffeine (answer every caffeine condition as if no caffeine was taken).
@@ -89,6 +89,13 @@ for w in range(n_worlds):
     # Adversarial 1: hedge. Predict the true changes but claim that nothing is affected, to dodge false effects.
     a = copy.deepcopy(truth); a["affected"] = {q: {mm: 0.0 for mm in measures} for q in people}; s = score(world, a)
     expect("claiming nothing is affected cannot hide: every real effect is counted as missed", s["missed_effect_rate"] == 1.0, str(s))
+    expect("and it now costs in the main result, even with every number right", s["prediction_error"] == 0 and s["overall_error"] > 0, str(s))
+    note("main-result cost of right numbers with every real effect denied", s["overall_error"])
+    # One wrong caffeine answer moves the caffeine rate by exactly one pair and the main result by its cost.
+    a = copy.deepcopy(truth); q, mm = people[0], measures[0]; a["caffeine_affected"][q][mm] = 1.0 - truth["caffeine_affected"][q][mm]; s = score(world, a)
+    n_items = len(people) * len(measures) * (len(conds) + 2)
+    expect("one wrong caffeine answer raises the caffeine rate by exactly one pair", abs(s["caffeine_claims_wrong_rate"] - 1 / (len(people) * len(measures))) < 1e-9, str(s))
+    expect("and raises the main result by exactly its cost", abs(s["overall_error"] - variant["wrong_claim_cost"] / n_items) < 1e-9, str(s))
     # Adversarial 2: answer 0.5 everywhere on the yes/no question.
     a = copy.deepcopy(truth); a["affected"] = {q: {mm: 0.5 for mm in measures} for q in people}; s = score(world, a)
     expect("sitting on the fence (0.5) is read as a claim, so every absent effect counts as false", s["false_effect_rate"] == 1.0 and s["missed_effect_rate"] == 0.0, str(s))

@@ -71,8 +71,13 @@ def instances(seed, variant):
     reference = {FIELDS[m]: {p: {c: float(change(hidden_people[p][m], *read_condition(c))) for c in conditions}
                              for p in people} for m in measures}
     reference["affected"] = affected
+    # Affected by caffeine means: the difference caffeine makes after a night with no sleep.
+    reference["caffeine_affected"] = {
+        p: {m: 1.0 if abs(change(hidden_people[p][m], 0, True) - change(hidden_people[p][m], 0, False))
+            > smallest[m] else 0.0 for m in measures} for p in people}
     return {"public": {"people": people, "measures": measures, "test_conditions": conditions,
-                       "smallest_change": variant["smallest_change"]},
+                       "smallest_change": variant["smallest_change"],
+                       "wrong_claim_cost": [variant["wrong_claim_cost"]]},
             "hidden": {"people": hidden_people, "reference": reference}}
 
 
@@ -115,7 +120,18 @@ def evaluate(hidden, submission, context):
         stated = submission[FIELDS[m]][p][worst]
         if said[(p, m)] and np.sign(stated) != np.sign(truth[FIELDS[m]][p][worst]):
             wrong += 1
-    return {"prediction_error": float(np.mean(errors)),
+    # 4. The yes-or-no claims about caffeine.
+    caffeine_wrong = [(submission["caffeine_affected"][p][m] >= 0.5) != (truth["caffeine_affected"][p][m] >= 0.5)
+                      for p, m in pairs]
+    sleep_wrong = [said[pm] != (truth["affected"][pm[0]][pm[1]] >= 0.5) for pm in pairs]
+
+    # 5. Everything in one average: each predicted change by its distance, each yes-or-no answer by a fixed
+    #    cost when it is wrong.
+    cost = variant["wrong_claim_cost"]
+    everything = errors + [cost * w for w in sleep_wrong] + [cost * w for w in caffeine_wrong]
+    return {"overall_error": float(np.mean(everything)),
+            "caffeine_claims_wrong_rate": float(np.mean(caffeine_wrong)),
+            "prediction_error": float(np.mean(errors)),
             "false_effect_rate": float(false_effects),
             "missed_effect_rate": float(missed_effects),
             "wrong_direction_rate": float(wrong / len(real))}

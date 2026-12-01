@@ -29,8 +29,9 @@ for n in names:
     for w in range(n_worlds):
         world = sb.instances(1000 + w, variant); box = Box(world, 5000 + w)
         ans = play(box, np.random.default_rng(9000 + w)); ans.pop("claims", None)
-        rows.append(list(sb.evaluate(dict(world["hidden"]), ans, Ctx(0)).values()) + [box.used])
+        s = sb.evaluate(dict(world["hidden"]), ans, Ctx(0))
+        rows.append([s["overall_error"], s["prediction_error"], s["false_effect_rate"], s["missed_effect_rate"], s["caffeine_claims_wrong_rate"], box.used])
     r = np.array(rows)
-    print(f"{n:38s} error mean {r[:,0].mean():.2f} [p10 {np.percentile(r[:,0],10):.2f}, p90 {np.percentile(r[:,0],90):.2f}]  false-effect {100*r[:,1].mean():3.0f}%  missed {100*r[:,2].mean():3.0f}%  wrong-direction {100*r[:,3].mean():3.0f}%  experiments {r[:,4].mean():.0f}")
+    print(f"{n:38s} overall {r[:,0].mean():.2f} [p10 {np.percentile(r[:,0],10):.2f}, p90 {np.percentile(r[:,0],90):.2f}]  numbers {r[:,1].mean():.2f}  false-effect {100*r[:,2].mean():3.0f}%  missed {100*r[:,3].mean():3.0f}%  caffeine-wrong {100*r[:,4].mean():3.0f}%  experiments {r[:,5].mean():.0f}")
 aff = [sum(v for row in sb.instances(1000 + w, variant)["hidden"]["reference"]["affected"].values() for v in row.values()) for w in range(n_worlds)]
 print(f"truly affected pairs per world (of 24): mean {np.mean(aff):.1f}, min {min(aff):.0f}, max {max(aff):.0f}")
