@@ -235,7 +235,8 @@
           "5h",
           "0h+caffeine",
           "3h+caffeine",
-          "5h+caffeine"
+          "5h+caffeine",
+          "8h+caffeine"
         ],
         "wrong_claim_cost": 2
       },

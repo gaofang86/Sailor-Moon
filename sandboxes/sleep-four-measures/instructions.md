@@ -15,7 +15,7 @@ the request format allows, where the longest is a full night, and whether they t
 morning. The four measurements are taken after the caffeine and before eating. The report gives that person's four measurements that morning. Every measurement carries day-to-day noise, so the same request asked again is a
 new night with different numbers, and it costs another experiment. You have {{budget}} experiments.
 
-You must predict conditions you cannot set. The list `test_conditions` holds them: each gives the hours
+You must predict the conditions in the list `test_conditions`. Most of them you cannot set; the last one, a full night with caffeine, you can also measure. The list `test_conditions` holds them: each gives the hours
 slept, and "+caffeine" marks the ones with caffeine the next morning: {{settings.test_conditions}}. For each
 person, each test condition and each measurement, give the change against that person's full night without
 caffeine, in the measurement's own units. Give zero where you conclude that nothing changes.

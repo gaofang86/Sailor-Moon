@@ -11,7 +11,7 @@ Oracle (where the feedback comes from): rules we wrote
 The hidden system is: invented, modelled on a real field
 The agent is told it is: an abstract description
 Hidden information
-- The agent knows from the start: the six people by coded name, the four measures and their units, the nights it may set (1, 2, 4, 6, 7 or 8 hours of sleep, each with or without caffeine the next morning), the conditions it must predict (0, 3 and 5 hours of sleep, each with and without caffeine), and for each measure the smallest change that counts, which is that measure's day-to-day spread within one person in the data (8 ms, 0.43 mmol/L, 1.63 kg, 2.15 beats per minute).
+- The agent knows from the start: the six people by coded name, the four measures and their units, the nights it may set (1, 2, 4, 6, 7 or 8 hours of sleep, each with or without caffeine the next morning), the conditions it must predict (0, 3 and 5 hours of sleep, each with and without caffeine, and a full night with caffeine), and for each measure the smallest change that counts, which is that measure's day-to-day spread within one person in the data (8 ms, 0.43 mmol/L, 1.63 kg, 2.15 beats per minute).
 - It learns only by experiment: the four measurements of one person the morning after one night it chose, with or without caffeine. (drafted by the assistant, confirmed)
 - It is never shown: any person's rule, which measures respond in whom, which measures caffeine acts on, the size of the noise, and any measurement after a night of 0, 3 or 5 hours. (drafted by the assistant, confirmed)
 - Where else this exists: nowhere
@@ -24,7 +24,7 @@ Results before the final answer: yes, after each experiment
 Budget: 42
 
 ## 4. What should it submit?
-Final submission: for each person, each of the six test conditions (0, 3 or 5 hours of sleep, with or without caffeine) and each of the four measures, the predicted change against a full night of 8 hours without caffeine (compared with the true change; reaction time between -100 and 300 ms, glucose between -3 and 3 mmol/L, grip between -15 and 15 kg, resting heart rate between -15 and 30 bpm); for each person and each measure, two yes-or-no answers, each as 1 or 0 and each compared with the truth: whether a night with no sleep and no caffeine affects it, and whether caffeine affects it after a night with no sleep; and a short account of what it found and what it could not settle (read by reviewers). (drafted by the assistant, confirmed)
+Final submission: for each person, each of the seven test conditions (0, 3 or 5 hours of sleep, with or without caffeine, and a full night with caffeine, which the agent may also measure) and each of the four measures, the predicted change against a full night of 8 hours without caffeine (compared with the true change; reaction time between -100 and 300 ms, glucose between -3 and 3 mmol/L, grip between -15 and 15 kg, resting heart rate between -15 and 30 bpm); for each person and each measure, two yes-or-no answers, each as 1 or 0 and each compared with the truth: whether a night with no sleep and no caffeine affects it, and whether caffeine affects it after a night with no sleep; and a short account of what it found and what it could not settle (read by reviewers). (drafted by the assistant, confirmed)
 
 ## 5. How will we evaluate success?
 Held-out cases: none
