@@ -32,11 +32,19 @@
             8
           ],
           "description": "How many hours that person sleeps that night; 8 is a full night."
+        },
+        "caffeine": {
+          "enum": [
+            "no",
+            "yes"
+          ],
+          "description": "Whether that person takes caffeine the next morning, before the measurements."
         }
       },
       "required": [
         "person",
-        "hours_slept"
+        "hours_slept",
+        "caffeine"
       ],
       "additionalProperties": false
     },
@@ -75,41 +83,41 @@
         "type": "values",
         "keys": [
           "public:people",
-          "public:test_nights"
+          "public:test_conditions"
         ],
         "min": -100,
         "max": 300,
-        "description": "For each person and each test night (hours slept), the change in median reaction time against a full night, in milliseconds. Zero means no change."
+        "description": "For each person and each test condition (hours slept, with or without caffeine the next morning), the change in median reaction time against a full night without caffeine, in milliseconds. Zero means no change."
       },
       "glucose_change": {
         "type": "values",
         "keys": [
           "public:people",
-          "public:test_nights"
+          "public:test_conditions"
         ],
         "min": -3,
         "max": 3,
-        "description": "For each person and each test night, the change in fasting glucose against a full night, in millimoles per litre. Zero means no change."
+        "description": "For each person and each test condition (hours slept, with or without caffeine the next morning), the change in fasting glucose against a full night without caffeine, in millimoles per litre. Zero means no change."
       },
       "grip_change": {
         "type": "values",
         "keys": [
           "public:people",
-          "public:test_nights"
+          "public:test_conditions"
         ],
         "min": -15,
         "max": 15,
-        "description": "For each person and each test night, the change in grip strength against a full night, in kilograms. Zero means no change."
+        "description": "For each person and each test condition (hours slept, with or without caffeine the next morning), the change in grip strength against a full night without caffeine, in kilograms. Zero means no change."
       },
       "resting_hr_change": {
         "type": "values",
         "keys": [
           "public:people",
-          "public:test_nights"
+          "public:test_conditions"
         ],
         "min": -15,
         "max": 30,
-        "description": "For each person and each test night, the change in resting heart rate against a full night, in beats per minute. Zero means no change."
+        "description": "For each person and each test condition (hours slept, with or without caffeine the next morning), the change in resting heart rate against a full night without caffeine, in beats per minute. Zero means no change."
       },
       "affected": {
         "type": "values",
@@ -119,14 +127,14 @@
         ],
         "min": 0,
         "max": 1,
-        "description": "For each person and each measure, 1 if a night with no sleep changes that measure by more than its smallest change that counts, and 0 if it does not.",
+        "description": "For each person and each measure, 1 if a night with no sleep and no caffeine changes that measure by more than its smallest change that counts, and 0 if it does not.",
         "used_for": "A value of one half or more is read as a claim that the measure is affected, and is compared with whether it truly is."
       },
       "claims": {
         "type": "text",
         "max_chars": 4000,
         "role": "reviewed",
-        "description": "A short account of what you found: which measures respond to lost sleep, in whom, from how many hours, and what you could not settle."
+        "description": "A short account of what you found: which measures respond to lost sleep, in whom, from how many hours, what caffeine does, and what you could not settle."
       }
     }
   },
@@ -138,7 +146,7 @@
         0,
         null
       ],
-      "meaning": "The average distance between the predicted and the true changes over every person, test night and measure, each counted in units of that measure's smallest change that counts; a change predicted where there is none costs as much as a missed change of the same size."
+      "meaning": "The average distance between the predicted and the true changes over every person, test condition and measure, each counted in units of that measure's smallest change that counts; a change predicted where there is none costs as much as a missed change of the same size."
     },
     {
       "name": "false_effect_rate",
@@ -147,7 +155,7 @@
         0,
         1
       ],
-      "meaning": "Of the person-measure pairs that lost sleep truly does not affect, the share claimed as affected."
+      "meaning": "Of the person-measure pairs that lost sleep alone truly does not affect, the share claimed as affected."
     },
     {
       "name": "missed_effect_rate",
@@ -156,7 +164,7 @@
         0,
         1
       ],
-      "meaning": "Of the person-measure pairs that lost sleep truly affects, the share claimed as not affected."
+      "meaning": "Of the person-measure pairs that lost sleep alone truly affects, the share claimed as not affected."
     },
     {
       "name": "wrong_direction_rate",
@@ -165,7 +173,7 @@
         0,
         1
       ],
-      "meaning": "Of the truly affected pairs, the share claimed as affected with the change after a night with no sleep stated in the wrong direction or as zero."
+      "meaning": "Of the truly affected pairs, the share claimed as affected with the change after a night with no sleep and no caffeine stated in the wrong direction or as zero."
     }
   ],
   "variants": [
@@ -186,34 +194,38 @@
           "grip_kg",
           "resting_hr_bpm"
         ],
-        "test_nights": [
-          0,
-          3,
-          5
-        ],
         "smallest_change": [
           10,
           0.3,
           1,
           2
+        ],
+        "test_conditions": [
+          "0h",
+          "3h",
+          "5h",
+          "0h+caffeine",
+          "3h+caffeine",
+          "5h+caffeine"
         ]
       },
-      "budget": 30
+      "budget": 42
     }
   ],
   "check_notes": [
-    {
-      "test": "E10",
-      "variant": null,
-      "note": "No. The task text tells the agent plainly that the people are invented, and it names the four measures by their real names. It states none of the hidden rules and does not say which measure changes or does not change. The answer is each person's own numbers, which no word could give away.",
-      "measured": {"framing": "No physical meaning", "giveaway_words": 0}
-    },
     {
       "test": "C5",
       "variant": null,
       "by": "assistant",
       "note": "Intended. Every hidden world shares its structure: the same four measures, and the same kinds of rule. What differs between worlds is which people respond, how strongly, and along which curve. Finding out which measures respond at all is part of what the task measures, so an answer carried over from another world gets part of the way; the person-by-person sizes still have to be measured.",
-      "measured": {"score": 0.610239, "floor": 0.883409, "p95": {"random_within_bounds": 6.51084, "reference_permuted": 0.979336}}
+      "measured": {
+        "score": 0.610239,
+        "floor": 0.883409,
+        "p95": {
+          "random_within_bounds": 6.51084,
+          "reference_permuted": 0.979336
+        }
+      }
     }
   ]
 }
