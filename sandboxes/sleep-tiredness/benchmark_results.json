@@ -1,0 +1,183 @@
+{
+  "endpoint_status": "Assistant-proposed self-reported TIRED endpoint; creator confirmation pending",
+  "source": {
+    "name": "LifeSnaps v4",
+    "url": "https://zenodo.org/records/7229547",
+    "license": "CC BY 4.0",
+    "sha256": "82c84ee495be4b0ff636a8a44271ffb124e2358d9dd52012b529b897f3d54963"
+  },
+  "protocol": {
+    "target": "Any recorded TIRED endorsement on the next calendar day; self-report",
+    "selection": "At least 20 paired days; official study windows; observed mood day",
+    "people": 32,
+    "rows": 1520,
+    "queryable": 1174,
+    "held_out": 317,
+    "gap_rows": 29,
+    "budget": 379
+  },
+  "models_broadbox": {
+    "chance": {
+      "experiments": 0,
+      "within_person_rank": 0.0,
+      "brier": 0.25,
+      "accuracy": 0.37224,
+      "balanced_accuracy": 0.5
+    },
+    "logistic_full": {
+      "experiments": 379,
+      "within_person_rank": -0.0382962,
+      "brier": 0.241249,
+      "accuracy": 0.615142,
+      "balanced_accuracy": 0.586534
+    },
+    "logistic_sleep": {
+      "experiments": 379,
+      "within_person_rank": -0.0487691,
+      "brier": 0.237783,
+      "accuracy": 0.605678,
+      "balanced_accuracy": 0.575547
+    },
+    "persistence": {
+      "experiments": 379,
+      "within_person_rank": 0.0,
+      "brier": 0.444795,
+      "accuracy": 0.555205,
+      "balanced_accuracy": 0.556043
+    },
+    "ridge_full": {
+      "experiments": 379,
+      "within_person_rank": -0.00561025,
+      "brier": 0.24891,
+      "accuracy": 0.618297,
+      "balanced_accuracy": 0.594221
+    },
+    "ridge_sleep": {
+      "experiments": 379,
+      "within_person_rank": -0.0467443,
+      "brier": 0.246194,
+      "accuracy": 0.615142,
+      "balanced_accuracy": 0.591709
+    },
+    "usual": {
+      "experiments": 379,
+      "within_person_rank": 0.0,
+      "brier": 0.242746,
+      "accuracy": 0.646688,
+      "balanced_accuracy": 0.634081
+    },
+    "global_mean": {
+      "experiments": 352,
+      "within_person_rank": -0.113525,
+      "brier": 0.324032,
+      "accuracy": 0.580442,
+      "balanced_accuracy": 0.481284
+    }
+  },
+  "development": {
+    "chance": {
+      "within_person_rank": 0.0,
+      "rank_comparable_people": 28,
+      "brier": 0.25,
+      "mean_abs_error": 0.5,
+      "accuracy": 0.3805668016194332,
+      "balanced_accuracy": 0.5
+    },
+    "usual": {
+      "within_person_rank": 0.0,
+      "rank_comparable_people": 28,
+      "brier": 0.2885325461817829,
+      "mean_abs_error": 0.4801265985476512,
+      "accuracy": 0.5060728744939271,
+      "balanced_accuracy": 0.5131066611041579
+    },
+    "persistence": {
+      "within_person_rank": 0.0,
+      "rank_comparable_people": 28,
+      "brier": 0.41700404858299595,
+      "mean_abs_error": 0.41700404858299595,
+      "accuracy": 0.582995951417004,
+      "balanced_accuracy": 0.5608399388124043
+    },
+    "ridge_sleep": {
+      "within_person_rank": 0.11077187401755421,
+      "rank_comparable_people": 28,
+      "brier": 0.28486812296192493,
+      "mean_abs_error": 0.4850383679301176,
+      "accuracy": 0.5060728744939271,
+      "balanced_accuracy": 0.5049019607843137
+    },
+    "logistic_sleep": {
+      "within_person_rank": 0.046752493683264305,
+      "rank_comparable_people": 28,
+      "brier": 0.2688736631738496,
+      "mean_abs_error": 0.48954030917710767,
+      "accuracy": 0.48582995951417,
+      "balanced_accuracy": 0.47215269086357947
+    },
+    "ridge_full": {
+      "within_person_rank": -0.0030103989903902196,
+      "rank_comparable_people": 28,
+      "brier": 0.2878714737806761,
+      "mean_abs_error": 0.48702593331018756,
+      "accuracy": 0.4979757085020243,
+      "balanced_accuracy": 0.4881101376720901
+    },
+    "logistic_full": {
+      "within_person_rank": 0.03509376086688176,
+      "rank_comparable_people": 28,
+      "brier": 0.27110393288200474,
+      "mean_abs_error": 0.4888030385598269,
+      "accuracy": 0.5020242914979757,
+      "balanced_accuracy": 0.48727576136837714
+    }
+  },
+  "sleep_vs_usual_brier": {
+    "difference": -0.004968636211742995,
+    "participant_bootstrap_95_interval": [
+      -0.01904766849108038,
+      0.006986555200187888
+    ],
+    "resamples": 2000,
+    "negative_favours_sleep": true
+  },
+  "agent_trial": {
+    "run_id": "r_af9286e2f922",
+    "status": "accepted and locked",
+    "experiments": 379,
+    "official": false,
+    "isolation": "Fresh context, instructed to use only lab/public files and purchased reports; shell was not OS-isolated.",
+    "scores": {
+      "within_person_rank": -0.03429976254556176,
+      "brier": 0.23331143990788641,
+      "accuracy": 0.6056782334384858,
+      "balanced_accuracy": 0.5548505238054681
+    }
+  },
+  "broadbox_check": {
+    "pass": 44,
+    "hard_failure": 0,
+    "flag": 2,
+    "skipped": 16,
+    "unchecked": 0,
+    "error": 0,
+    "not_run": 16,
+    "flags_without_note": 0,
+    "flags_for_scientist": 0,
+    "flags_without_note_for_scientist": 0,
+    "flags_for_assistant": 1,
+    "flags_without_note_for_assistant": 0,
+    "flags_answered_by_assistant": 1,
+    "advisory_flags": 1,
+    "advisory_flags_without_note": 1,
+    "hard_failures_without_request": 0,
+    "hard_failures_with_request": 0
+  },
+  "limitations": [
+    "Endpoint is a daily self-reported mood endorsement, not objective physiological fatigue.",
+    "This forecasts a full calendar day ahead from the prior exported sleep date; it is not a claim about the immediately preceding night.",
+    "No held-out-person validation or independent external dataset was used.",
+    "No same-model, no-experiment AI counterfactual trial was run.",
+    "Scientific advisory D2 remains: scripted rank performance is not above uninformed answers."
+  ]
+}
