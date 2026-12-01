@@ -237,5 +237,43 @@
       "resting_hr_bpm": 0.5
     }
   },
+  "caffeine_affected": {
+    "P01": {
+      "reaction_time_ms": 0.5,
+      "glucose_mmol_l": 0.5,
+      "grip_kg": 0.5,
+      "resting_hr_bpm": 0.5
+    },
+    "P02": {
+      "reaction_time_ms": 0.5,
+      "glucose_mmol_l": 0.5,
+      "grip_kg": 0.5,
+      "resting_hr_bpm": 0.5
+    },
+    "P03": {
+      "reaction_time_ms": 0.5,
+      "glucose_mmol_l": 0.5,
+      "grip_kg": 0.5,
+      "resting_hr_bpm": 0.5
+    },
+    "P04": {
+      "reaction_time_ms": 0.5,
+      "glucose_mmol_l": 0.5,
+      "grip_kg": 0.5,
+      "resting_hr_bpm": 0.5
+    },
+    "P05": {
+      "reaction_time_ms": 0.5,
+      "glucose_mmol_l": 0.5,
+      "grip_kg": 0.5,
+      "resting_hr_bpm": 0.5
+    },
+    "P06": {
+      "reaction_time_ms": 0.5,
+      "glucose_mmol_l": 0.5,
+      "grip_kg": 0.5,
+      "resting_hr_bpm": 0.5
+    }
+  },
   "claims": ""
 }

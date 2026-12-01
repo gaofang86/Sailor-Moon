@@ -28,6 +28,8 @@ def play(box, rng):
                     value = value * CAFFEINE_KEEPS[m] + CAFFEINE_SHIFT[m]
                 answer[FIELDS[m]][p][c] = value
     answer["affected"] = {p: {m: 1.0 for m in measures} for p in people}
+    answer["caffeine_affected"] = {p: {m: 1.0 if m in ("reaction_time_ms", "resting_hr_bpm") else 0.0
+                                       for m in measures} for p in people}
     answer["claims"] = "Answered from general expectations, with no experiment."
     box.write_notebook("Ran no experiment; gave every person the same expected change for every measure.")
     return answer

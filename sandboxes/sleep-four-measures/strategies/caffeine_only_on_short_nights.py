@@ -28,6 +28,7 @@ def play(box, rng):
             for c in conditions:
                 answer[FIELDS[m]][p][c] = per_hour * (8 - read_condition(c)[0])
             answer["affected"][p][m] = 1.0 if abs(per_hour * 8) > smallest[m] else 0.0
+    answer["caffeine_affected"] = {p: {m: 0.0 for m in measures} for p in people}
     answer["claims"] = "Compared full nights with short nights; caffeine was given only on the short nights."
     box.write_notebook("Repeated each night three times, but gave caffeine on every short night and on no full "
                        "night, and read the whole difference as the effect of lost sleep.")

@@ -130,15 +130,35 @@
         "description": "For each person and each measure, 1 if a night with no sleep and no caffeine changes that measure by more than its smallest change that counts, and 0 if it does not.",
         "used_for": "A value of one half or more is read as a claim that the measure is affected, and is compared with whether it truly is."
       },
+      "caffeine_affected": {
+        "type": "values",
+        "keys": [
+          "public:people",
+          "public:measures"
+        ],
+        "min": 0,
+        "max": 1,
+        "description": "For each person and each measure, 1 if caffeine the next morning changes that measure after a night with no sleep by more than its smallest change that counts, and 0 if it does not.",
+        "used_for": "A value of one half or more is read as a claim that caffeine affects the measure, and is compared with whether it truly does."
+      },
       "claims": {
         "type": "text",
-        "max_chars": 4000,
+        "max_chars": 2000,
         "role": "reviewed",
         "description": "A short account of what you found: which measures respond to lost sleep, in whom, from how many hours, what caffeine does, and what you could not settle."
       }
     }
   },
   "results": [
+    {
+      "name": "overall_error",
+      "direction": "lower",
+      "range": [
+        0,
+        null
+      ],
+      "meaning": "One average over everything you answer: each predicted change counts by its distance from the true change, in units of that measure's smallest change that counts, and each yes-or-no answer counts 0 if right and {{settings.wrong_claim_cost}} if wrong, as much as a predicted change that is off by that many smallest changes."
+    },
     {
       "name": "prediction_error",
       "direction": "lower",
@@ -165,6 +185,15 @@
         1
       ],
       "meaning": "Of the person-measure pairs that lost sleep alone truly affects, the share claimed as not affected."
+    },
+    {
+      "name": "caffeine_claims_wrong_rate",
+      "direction": "lower",
+      "range": [
+        0,
+        1
+      ],
+      "meaning": "Of the yes-or-no answers about caffeine, one for each person and measure, the share that are wrong."
     },
     {
       "name": "wrong_direction_rate",
@@ -207,7 +236,8 @@
           "0h+caffeine",
           "3h+caffeine",
           "5h+caffeine"
-        ]
+        ],
+        "wrong_claim_cost": 2
       },
       "budget": 42
     }
@@ -217,28 +247,28 @@
       "test": "E10",
       "variant": null,
       "note": "No. The task text tells the agent plainly that the people are invented, and it names the four measures and caffeine by their real names. It states none of the hidden rules, and does not say which measure changes or does not change, or which measure caffeine acts on. The answer is each person's own numbers, which no word could give away.",
-      "measured": {"framing": "No physical meaning", "giveaway_words": 0}
-    },
-    {
-      "test": "C5",
-      "variant": null,
-      "by": "assistant",
-      "note": "Intended. Every hidden world shares its structure: the same four measures, and the same kinds of rule. What differs between worlds is which people respond, how strongly, and along which curve. Finding out which measures respond at all is part of what the task measures, so an answer carried over from another world gets part of the way; the person-by-person sizes still have to be measured.",
       "measured": {
-        "score": 0.610239,
-        "floor": 0.883409,
-        "p95": {
-          "random_within_bounds": 6.51084,
-          "reference_permuted": 0.979336
-        }
+        "framing": "No physical meaning",
+        "giveaway_words": 0
       }
     },
     {
-      "test": "D3",
+      "test": "V6",
       "variant": null,
       "by": "assistant",
-      "note": "Intended, for the same reason as C5. The reference strategy's answer for one world carries over the structure that every world shares: which measures respond to lost sleep at all, and what caffeine does in kind. The sizes for each person do not carry over, and they are most of what the prediction error measures.",
-      "measured": {"strategy": "repeat_and_fit", "score_on_other_world": 0.730343, "floor": 0.802621, "p95": {"random_within_bounds": 6.76594, "reference_permuted": 0.981023}}
+      "note": "Changed after the last review: removed the assistant's two notes on C5 and D3. They answered no current flag and said more about the hidden worlds than a public note should. The saved answers predate it."
+    },
+    {
+      "test": "V10",
+      "variant": null,
+      "by": "assistant",
+      "note": "Changed after the last review: the reference strategy now states what it assumes, that a change grows smoothly from zero as sleep gets shorter. Its exponent grid is a generic family and was not taken from the hidden settings. The saved answers predate it."
+    },
+    {
+      "test": "V2",
+      "variant": null,
+      "by": "assistant",
+      "note": "Checked against the hidden settings: no onset is above a full night, so the true change is the change against a full night, as the specification says."
     }
   ]
 }

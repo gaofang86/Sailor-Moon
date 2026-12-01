@@ -15,6 +15,7 @@ def play(box, rng):
     people, measures, conditions = public["people"], public["measures"], public["test_conditions"]
     answer = {FIELDS[m]: {p: {c: 0.0 for c in conditions} for p in people} for m in measures}
     answer["affected"] = {p: {m: 0.0 for m in measures} for p in people}
+    answer["caffeine_affected"] = {p: {m: 0.0 for m in measures} for p in people}
     answer["claims"] = "Claimed that nothing changes."
     box.write_notebook("Ran no experiment; answered that no measure changes in anyone.")
     return answer
