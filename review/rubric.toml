@@ -1,0 +1,184 @@
+# What the reviewer asks.
+#
+# The reviewer is a second AI, started with a fresh context, that answers this fixed list of questions about
+# one version of a sandbox. Its instructions are in review/REVIEWER.md. Its answers are advice to the core team:
+# they never block a submission and never approve one, and they do not change the ready status.
+#
+# Each question gets one of four answers: pass, fail, unclear or not_applicable. A fail or unclear comes with a
+# quotation and where it was found, and the scientist answers it with a note in check_notes, under the
+# question's id. An unclear that only the hidden files could settle needs no note.
+#
+# The idea review judges the specification alone, before any code exists, and asks only the questions marked
+# idea = true.
+#
+# Fields: id; question; fail_looks_like (an example of a fail); not_applicable_when; idea (asked in the idea
+# review); idea_scope (what the idea review judges, when it judges only part of the question); note.
+
+[[question]]
+id = "V1"
+question = """Do the request format and its rules accept exactly what the specification's One experiment \
+answer says is valid?"""
+fail_looks_like = """The specification says the dose is one of the eight screened values; the format accepts \
+any number."""
+not_applicable_when = "No variant has experiments or a one-round design."
+idea = false
+
+[[question]]
+id = "V2"
+question = """For every number in the Evaluation answer: does the scoring compute what the specification \
+says, against what it says, in the stated direction?"""
+fail_looks_like = """The specification says compounds are ranked by potency; the scoring returns only a mean \
+error."""
+not_applicable_when = "Never."
+idea = false
+
+[[question]]
+id = "V3"
+question = """Is every use the scoring makes of each part of the final submission stated in the Final \
+submission answer or in that part's used_for sentence?"""
+fail_looks_like = """The scoring sets aside every tenth row of a submitted list to decide when training stops, \
+and no sentence says so; or a part described as only read by reviewers changes a number."""
+not_applicable_when = "Never."
+idea = false
+
+[[question]]
+id = "V4"
+question = """Do the four lines of Hidden information describe the files? Is what line 1 says the agent knows \
+from the start in the public description, and nothing of substance beyond it? Do reports return what line 2 \
+says? Does line 4, where else this exists, agree with the rest of the specification, and do the public lists \
+name real, well-studied things while it says nowhere?"""
+fail_looks_like = """Line 1 says the agent knows each compound's target class, and the public description has \
+none; line 4 says "nowhere", and the System answer names a published screen as the source; or line 4 says \
+"nowhere" and the public list of compounds names well-known approved drugs."""
+not_applicable_when = "Never."
+idea = true
+idea_scope = "The lines against each other and against the rest of the specification."
+
+[[question]]
+id = "V5"
+question = """Do the instruction files say nothing about the hidden mechanism or the answer beyond the hints \
+written word for word in "Hints given to the agent"? A paraphrase counts."""
+fail_looks_like = """The hidden rule groups regulators into modules; the instructions say "regulators that \
+work together behave alike", and no hint is declared."""
+not_applicable_when = "Never."
+idea = false
+note = "Unclear when the rule's code is private, so the reviewer cannot know the mechanism."
+
+[[question]]
+id = "V6"
+question = """Does every other text the agent can receive (names and descriptions of fields in requests, \
+reports and answers; the public description; the example request and report; messages written in the \
+creator's own checks; the results a stage shows before the next stage opens) give away nothing beyond the \
+declared hints, and nothing a later stage tests?"""
+fail_looks_like = """The unknown is the length of a reading unit; a request field is described as "the \
+three-letter unit to test"; or stage 1 shows its score, and stage 2 scores the same held-out cases."""
+not_applicable_when = "Never."
+idea = false
+note = "Unclear when the rule's code is private, as for V5."
+
+[[question]]
+id = "V7"
+question = """Does the creator's instruction text, including any answer-format or evaluation text written in \
+place of BroadBox's, agree with the evaluation about what the answer is for and what is rewarded?"""
+fail_looks_like = """The instructions say every submitted sequence trains the model; the evaluation holds some \
+back."""
+not_applicable_when = "Never."
+idea = false
+
+[[question]]
+id = "V8"
+question = """Why should the allowed experiments provide evidence for the scientific question, and does choosing
+among them matter under the budget? A plausible route, controls, or an experimental rationale are sufficient;
+a solved task or scripted strategy is not required. (The request share is computed by check.)"""
+fail_looks_like = """The budget covers every allowed request; or the instructions say the agent can measure \
+everything."""
+not_applicable_when = "Every variant has a budget of 0; or the budget is declared advisory."
+idea = true
+idea_scope = "From the Budget line."
+
+[[question]]
+id = "V9"
+question = """For every part judged by people or a model: does what the agent is told about how it will be \
+judged match the questions the judges answer, in meaning? Where the agent is not shown the criteria, do the \
+instructions avoid stating any?"""
+fail_looks_like = """The instructions promise judging on clinical relevance and usefulness; the judges' \
+questions ask about clarity."""
+not_applicable_when = "Nothing is judged except BroadBox's standard notebook review."
+idea = false
+note = "Unclear when the criteria are private and the instructions state some."
+
+[[question]]
+id = "V10"
+question = """Does each scripted shortcut strategy do what the Shortcuts answer describes? Does each reference \
+strategy follow the route in "Why the experiments are informative", using only public information, what its \
+knows sentence states, and reports it paid for?"""
+fail_looks_like = """The specification's shortcut is "predict the average curve"; the strategy labelled as \
+that shortcut hands in random numbers. A reference strategy uses a constant that only someone who knows the \
+hidden state could choose."""
+not_applicable_when = "No strategy is declared (check flags that itself)."
+idea = false
+
+[[question]]
+id = "V11"
+question = """Does the creator's text, including written answer-format or evaluation text, describe only \
+steps, schedules, scores and tools that this run has? (Names of tools and files are tested by check.)"""
+fail_looks_like = """"You will see your score right after each answer", in a run that shows nothing until the \
+end; "results are released every Monday"."""
+not_applicable_when = "Never."
+idea = false
+
+[[question]]
+id = "V12"
+question = "Does each note attached to a flag answer that flag, with a reason?"
+fail_looks_like = """The flag says an answer made with no knowledge scores close to the reference answer; the \
+note says "intended"."""
+not_applicable_when = "No flag has a note."
+idea = false
+
+[[question]]
+id = "V13"
+question = """Does the Question identify a meaningful scientific unknown or design objective, and explain why
+answering it would advance understanding or enable a useful intervention? A known solution is not required."""
+fail_looks_like = '"Explore how these drugs behave."'
+not_applicable_when = "Never."
+idea = true
+
+[[question]]
+id = "V14"
+question = """Does each main result support the scientific claim being made? Objective comparisons with hidden
+truth, held-out measurements or prospective experiments are encouraged where feasible; a well-defined expert
+assessment is appropriate for open-ended questions. Explain any limits on what the score establishes."""
+fail_looks_like = """A high predicted score is described as experimental confirmation, or an expert score has no
+criteria tied to the scientific question."""
+not_applicable_when = "Never."
+idea = true
+
+[[question]]
+id = "V15"
+question = """Does a sandbox, or a variant, in which the agent sees no results before its final answer avoid \
+claiming that it tests learning from experiments?"""
+fail_looks_like = """A one-design sandbox described as "testing whether the agent learns the dose-response \
+rule by experiment"."""
+not_applicable_when = "Every variant has experiments."
+idea = true
+
+[[question]]
+id = "V16"
+question = """Is the source of experimental feedback appropriate for the claim, with its limitations stated?
+For dry systems: are assumptions, internal consistency and biological relevance clear? For recorded data:
+are measurement quality, confounding, and the held-out split addressed? For predictive models: are the training
+data, accuracy on independent measurements (or lack of validation), applicability domain and possible model
+exploitation described? For wet systems: are feasibility, controls, repeatability and prospective evaluation
+addressed? For expert-only evaluation: are the criteria and evidence needed clear? Do not confuse model
+predictions or invented rules with measured biology."""
+fail_looks_like = """"Predicted activity" reported as "measured activity"; no accuracy given and not marked \
+"not measured"."""
+not_applicable_when = "Never; apply only the relevant source of feedback."
+idea = true
+
+[[question]]
+id = "V17"
+question = """Do all variants of a task ask the same question? (A different question is another task.)"""
+fail_looks_like = """One variant asks for a ranking of conditions and another for a design to test."""
+not_applicable_when = "The sandbox has no variants."
+idea = true
