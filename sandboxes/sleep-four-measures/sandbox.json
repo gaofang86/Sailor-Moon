@@ -38,7 +38,7 @@
             "no",
             "yes"
           ],
-          "description": "Whether that person takes caffeine the next morning, before the measurements."
+          "description": "Whether that person takes 160 mg of caffeine the next morning, before the measurements."
         }
       },
       "required": [
@@ -57,7 +57,7 @@
         },
         "glucose_mmol_l": {
           "type": "number",
-          "description": "Fasting glucose on waking, in millimoles per litre."
+          "description": "Glucose that morning, after any caffeine and before eating, in millimoles per litre."
         },
         "grip_kg": {
           "type": "number",
@@ -97,7 +97,7 @@
         ],
         "min": -3,
         "max": 3,
-        "description": "For each person and each test condition (hours slept, with or without caffeine the next morning), the change in fasting glucose against a full night without caffeine, in millimoles per litre. Zero means no change."
+        "description": "For each person and each test condition (hours slept, with or without caffeine the next morning), the change in glucose before eating against a full night without caffeine, in millimoles per litre. Zero means no change."
       },
       "grip_change": {
         "type": "values",
@@ -224,10 +224,10 @@
           "resting_hr_bpm"
         ],
         "smallest_change": [
-          10,
-          0.3,
-          1,
-          2
+          8,
+          0.43,
+          1.63,
+          2.15
         ],
         "test_conditions": [
           "0h",
